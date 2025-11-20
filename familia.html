@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Familia - Portafolio UIXes</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="familia.css">
+</head>
+<body>
+
+    <div class="wrapper">
+    
+        <div class="nav-overlay"></div>
+
+        <header class="site-header">
+          <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+          </button>
+
+          <a href="index.html" class="site-title-link">
+            <h1 class="site-title">UIXes</h1>
+          </a>
+
+          <nav class="main-nav">
+            <ul class="nav-list">
+              <li><a href="index.html#home" class="nav-link">🏠 Home</a></li>
+              
+              <li class="nav-item-dropdown hover-dropdown">
+                <a href="index.html#vida-academica" class="nav-link dropdown-toggle" aria-label="Desplegar menú Vida Académica">
+                  <span>🎓 Vida Académica</span>
+                  <span class="dropdown-arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                  <li><a href="index.html#etapa-secundaria" class="nav-link">Secundaria</a></li>
+                  <li><a href="index.html#etapa-bachiller" class="nav-link">Bachiller</a></li>
+                  <li><a href="index.html#universidad" class="nav-link">Universidad</a></li>
+                </ul>
+              </li>
+              
+              <li><a href="familia.html" class="nav-link">👨‍👩‍👧‍👦 Familia</a></li>
+              <li><a href="amigos.html" class="nav-link">🤝 Amigos</a></li>
+
+              <li class="nav-item-dropdown click-dropdown">
+                <a href="#" class="nav-link dropdown-toggle" aria-label="Desplegar menú Hobbies">
+                  <span>🎨 Hobbies</span>
+                  <span class="dropdown-arrow">▼</span>
+                </a>
+                <ul class="submenu">
+                  <li><a href="musica.html" class="nav-link">MUSICA</a></li>
+                  <li><a href="dibujo.html" class="nav-link">DIBUJO</a></li>
+                </ul>
+              </li>
+
+              <li><a href="contacto.html" class="nav-link">📧 Contacto</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <div class="familia-content">
+            <h1 class="retro-title">Familia</h1>
+
+            <div class="container">
+                <div class="box box-1" tabindex="0" data-text="Mi mama. Nombre: Maria Elena Aponte Coatl Gustos:Flores">
+                  <div class="image-wrapper">
+                    <img src="mama-1.jpg" alt="Mamá" class="family-photo">
+                  </div>
+                </div>
+                
+                <div class="box box-2" tabindex="0" data-text="Mi hermano. Nombre: Daniel Deolarte Aponte Gustos:Videojuegos">
+                  <div class="image-wrapper">
+                    <img src="hermano-1.jpg" alt="Hermano" class="family-photo">
+                  </div>
+                </div>
+                
+                <div class="box box-3" tabindex="0" data-text="Mi hermana. Nombre: Isabel Deolarte Aponte Gustos:Pintura">
+                  <div class="image-wrapper">
+                    <img src="hermana-1.jpg" alt="Hermana" class="family-photo">
+                  </div>
+                </div>
+                
+                <div class="box box-4" tabindex="0" data-text="Mi padre. Nombre: Jose Deolarte Paredes Gustos:basquetball">
+                  <div class="image-wrapper">
+                    <img src="papa-1.jpg" alt="Papá" class="family-photo">
+                  </div>
+                </div>
+            </div>
+        </div> 
+
+    </div> 
+
+    <script src="script.js"></script> 
+    <script>
+    // JS helper: center hovered/focused .box in the viewport
+    (function(){
+      const container = document.querySelector('.container');
+      if(!container) return;
+      const boxes = Array.from(container.querySelectorAll('.box'));
+
+      let activeTimer = null;
+
+      function resetTransform(){
+        container.style.transition = '';
+        container.style.transform = '';
+      }
+
+      function centerBox(box){
+        // small delay to let CSS :has() expand the grid if present
+        clearTimeout(activeTimer);
+        activeTimer = setTimeout(()=>{
+          const boxRect = box.getBoundingClientRect();
+          const containerRect = container.getBoundingClientRect();
+          const viewportCenterX = window.innerWidth / 2;
+          const boxCenterX = boxRect.left + boxRect.width / 2;
+          const delta = viewportCenterX - boxCenterX;
+
+          // Apply a smooth transform on the container to shift the grid
+          container.style.transition = 'transform 420ms ease';
+          container.style.transform = `translateX(${delta}px)`;
+        }, 80);
+      }
+
+      boxes.forEach(box => {
+        box.addEventListener('pointerenter', ()=> centerBox(box));
+        box.addEventListener('focus', ()=> centerBox(box), true);
+        box.addEventListener('pointerleave', ()=> resetTransform());
+        box.addEventListener('blur', ()=> resetTransform(), true);
+      });
+
+      // Recompute on resize to keep things consistent
+      window.addEventListener('resize', ()=> {
+        // if any box is :hover or :focus, re-center it
+        const hovered = boxes.find(b => b.matches(':hover')) || document.activeElement && boxes.includes(document.activeElement) && document.activeElement;
+        if(hovered) centerBox(hovered);
+        else resetTransform();
+      });
+    })();
+    </script>
+</body>
+</html>

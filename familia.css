@@ -1,0 +1,196 @@
+/* Fuentes de Google */
+@import url("https://fonts.googleapis.com/css2?family=Figtree&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Estilos base */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Figtree", sans-serif;
+}
+
+/* El body ahora es controlado por style.css.
+ Creamos un contenedor para centrar el contenido de la galería.
+*/
+.familia-content {
+	display: grid;
+	place-content: center;
+	min-height: 100vh; /* Ocupa la altura de la pantalla */
+	background: #9263d8;
+	gap: 2rem; 
+	padding: 2rem;
+	padding-top: 120px; /* Añade espacio para el header fijo */
+}
+
+/* Enlace del título del header (para quitar subrayado) */
+.site-title-link {
+	text-decoration: none;
+}
+
+/* Título Retro */
+.retro-title {
+	font-family: 'Press Start 2P', cursive;
+	color: #fff;
+	text-shadow: 4px 4px 0px rgba(0, 212, 255, 0.7);
+	font-size: clamp(1.5rem, 5vw, 2.5rem);
+	text-align: center;
+}
+
+/* Contenedor de la Galería (Modificado para 4 columnas) */
+.container {
+	position: relative;
+	display: grid;
+	/* Responsive grid: create as many 250px-wide columns as fit, wrap into rows */
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 20px; /* espacio entre tarjetas */
+	padding: 10px;
+	width: 100%;
+	max-width: 1200px; /* evita que la rejilla sea inmensa en pantallas muy anchas */
+	margin: 0 auto; /* centrar la rejilla dentro de la página */
+	height: auto; /* dejar que crezca según el contenido */
+	transition: all 400ms;
+}
+
+.container:hover .box {
+	filter: grayscale(100%) opacity(24%);
+}
+
+.box {
+	position: relative;
+    /* Eliminamos la imagen de fondo y ponemos un color */
+    background: #e1dfdf; 
+	background-size: cover;
+	transition: all 400ms;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+    border: 2px solid #dadada;
+    border-radius: 8px;
+}
+
+/* Texto de marcador de posición (Foto Mamá, etc.) */
+.placeholder-text {
+    color: #353535;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.container .box:hover {
+	filter: grayscale(0%) opacity(100%);
+    border-color: #373738;
+    /* Para el futuro:
+    background: var(--img) center center; 
+    background-size: cover; */
+}
+
+/* --- Efectos :has modificados para 4 columnas --- */
+.container:has(.box-1:hover) {
+	grid-template-columns: 3fr 1fr 1fr 1fr;
+}
+
+.container:has(.box-2:hover) {
+	grid-template-columns: 1fr 3fr 1fr 1fr;
+}
+
+.container:has(.box-3:hover) {
+	grid-template-columns: 1fr 1fr 3fr 1fr;
+}
+
+.container:has(.box-4:hover) {
+	grid-template-columns: 1fr 1fr 1fr 3fr;
+}
+
+/* Center the expanded box in the viewport by translating the whole grid.
+   Values are percentages of the container width and keep the active box
+   visually centered regardless of which one is expanded. Transition is
+   smooth because .container already has a transition defined.
+*/
+.container:has(.box-1:hover) {
+	transform: translateX(25%);
+}
+.container:has(.box-2:hover) {
+	transform: translateX(8.3333%);
+}
+.container:has(.box-3:hover) {
+	transform: translateX(-8.3333%);
+}
+.container:has(.box-4:hover) {
+	transform: translateX(-25%);
+}
+
+
+.box:nth-child(odd) {
+	transform: translateY(-16px);
+}
+
+.box:nth-child(even) {
+	transform: translateY(16px);
+}
+
+.box::after {
+	content: attr(data-text);
+	position: absolute;
+	bottom: 20px;
+	left: 20px; /* Alineado a la izquierda */
+    right: 20px; /* Para que se ajuste al texto */
+	background: #ffffff;
+	color: #020202;
+	padding: 10px 10px 10px 14px;
+	letter-spacing: 2px; /* Reducido para mejor legibilidad */
+	text-transform: none; /* Permitir mayúsculas y minúsculas */
+	transform: translateY(60px);
+	opacity: 0;
+	transition: all 400ms;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    white-space: pre-wrap; /* Respeta los saltos de línea si los hubiera */
+}
+
+.box:hover::after {
+	transform: translateY(0);
+	opacity: 1;
+	transition-delay: 400ms;
+}
+
+/* --- Estilos Responsivos --- */
+@media (max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr 1fr; /* 2x2 en pantallas medianas */
+        width: 90vw;
+        max-width: 600px;
+        height: 600px; /* Ajustar altura */
+    }
+
+    /* Anular efectos :has en móvil */
+    .container:has(.box-1:hover),
+    .container:has(.box-2:hover),
+    .container:has(.box-3:hover),
+    .container:has(.box-4:hover) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr; /* 1 columna en móviles */
+        width: 90vw;
+        max-width: 350px;
+        height: 80vh; /* Ajustar altura */
+    }
+
+    /* Anular efectos :has en móvil */
+    .container:has(.box-1:hover),
+    .container:has(.box-2:hover),
+    .container:has(.box-3:hover),
+    .container:has(.box-4:hover) {
+        grid-template-columns: 1fr;
+    }
+    
+    .box:nth-child(odd),
+    .box:nth-child(even) {
+        transform: translateY(0); /* Anular el desnivel */
+    }
+}

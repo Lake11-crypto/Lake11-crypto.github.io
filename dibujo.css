@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background: #ffffff; /* Fondo blanco "sobrante" */
+}
+
+/* --- Marco Fijo de MS Paint (AÑADIDO) --- */
+.paint-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/14b1208b-25aa-4b99-bf5a-1cf43c253f7b/dd35aoh-59d3e7f2-5735-4ffe-9608-73004dd84888.png/v1/fill/w_600,h_425,strp/_ftu__windows_98_ms_paint_template_by_vibecatt_dd35aoh-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NDI1IiwicGF0aCI6IlwvZlwvMTRiMTIwOGItMjVhYS00Yjk5LWJmNWEtMWNmNDNjMjUzZjdiXC9kZDM1YW9oLTU5ZDNlN2YyLTU3MzUtNGZmZS05NjA4LTczMDA0ZGQ4NDg4OC5wbmciLCJ3aWR0aCI6Ijw9NjAwIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.qnoSzj52BcAfprLA6CeOiTzfRc6vIORUENfx1rLgS2o');
+    background-size: 1500px;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Z-INDEX: Detrás del menú (1000) pero delante del contenido (1) */
+    z-index: 5; 
+    
+    /* PERMITE HACER CLIC Y SCROLL "A TRAVÉS" DE LA IMAGEN */
+    pointer-events: none; 
+}
+
+
+/* --- Contenedor Principal (Ahora con fondo blanco) --- */
+.dibujo-content {
+  background-color: #ffffff; /* Fondo de "papel" blanco */
+  color: #151515; 
+  font-family: 'Inter', sans-serif;
+  text-rendering: optimizeLegibility;
+  padding-top: 120px; 
+  padding-bottom: 40px;
+  overflow-y: auto;
+  height: 100vh;
+  box-sizing: border-box;
+  
+  /* Z-INDEX: Detrás del marco de Paint */
+  position: relative;
+  z-index: 1;
+}
+
+/* Título Retro */
+.retro-title {
+	font-family: 'Press Start 2P', cursive;
+	color: #000080; 
+	text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1); /* Sombra más sutil */
+	font-size: clamp(1.5rem, 5vw, 2.5rem);
+	text-align: center;
+    margin-bottom: 3rem; 
+    animation: bounceIn 1s ease-out; 
+    position: relative; /* Asegura que esté sobre el fondo blanco */
+    z-index: 2;
+}
+
+/* Animación de rebote para el título */
+@keyframes bounceIn {
+    0%, 20%, 40%, 60%, 80%, 100% {
+        transition-timing-function: cubic-bezier(0.215, .61, .355, 1);
+    }
+    0% {
+        opacity: 0;
+        transform: scale3d(.3, .3, .3);
+    }
+    20% {
+        transform: scale3d(1.1, 1.1, 1.1);
+    }
+    40% {
+        transform: scale3d(.9, .9, .9);
+    }
+    60% {
+        opacity: 1;
+        transform: scale3d(1.03, 1.03, 1.03);
+    }
+    80% {
+        transform: scale3d(.97, .97, .97);
+    }
+    100% {
+        opacity: 1;
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+/* --- Cuadrícula de Dibujos (Simulando Tablas Retro) --- */
+.drawing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 2rem;
+    max-width: 1200px; 
+    margin: 2rem auto;
+    padding: 0 2rem;
+    position: relative; /* Asegura que esté sobre el fondo blanco */
+    z-index: 2;
+}
+
+.drawing-card {
+    background-color: #C0C0C0; 
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.4); 
+    
+    opacity: 0; 
+    transform: translateY(20px);
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+@keyframes slideInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(50px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.drawing-card.item-1 { animation-delay: 0.1s; }
+.drawing-card.item-2 { animation-delay: 0.2s; }
+.drawing-card.item-3 { animation-delay: 0.3s; }
+.drawing-card.item-4 { animation-delay: 0.4s; }
+
+
+.drawing-image {
+    background-color: #808080; 
+    padding: 10px;
+    border: 1px solid #ffffff; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px; 
+    overflow: hidden; 
+    position: relative;
+}
+
+.drawing-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 1px solid #FFF;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    transition: transform 420ms cubic-bezier(.2,.9,.3,1);
+    will-change: transform;
+}
+
+.drawing-image:hover img {
+    transform: scale(1.06);
+}
+
+.drawing-info {
+    padding: 15px;
+    border-top: 2px solid #808080;
+    background-color: #E0E0E0; 
+}
+
+.drawing-info h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2rem;
+    color: #000080; 
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+}
+
+.drawing-info p {
+    font-family: 'Tahoma', sans-serif; 
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .drawing-grid {
+        grid-template-columns: 1fr; 
+        padding: 0 1rem;
+    }
+
+    .retro-title {
+        font-size: 1.2rem;
+    }
+
+    .drawing-info h2 {
+        font-size: 1rem;
+    }
+    .drawing-image {
+        height: 100px; 
+    }
+}

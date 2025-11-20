@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIXes Design Page - Animación 3D</title>
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+  <div class="wrapper">
+    <div class="nav-overlay"></div>
+
+    <header class="site-header">
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </button>
+
+      <a href="index.html" class="site-title-link">
+        <h1 class="site-title">UIXes</h1>
+      </a>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">🏠 Home</a></li>
+          
+          <li class="nav-item-dropdown hover-dropdown">
+            <a href="#vida-academica" class="nav-link dropdown-toggle" aria-label="Desplegar menú Vida Académica">
+              <span>🎓 Vida Académica</span>
+              <span class="dropdown-arrow">▼</span>
+            </a>
+            <ul class="submenu">
+              <li><a href="#etapa-secundaria" class="nav-link">Secundaria</a></li>
+              <li><a href="#etapa-bachiller" class="nav-link">Bachiller</a></li>
+              <li><a href="#universidad" class="nav-link">Universidad</a></li>
+            </ul>
+          </li>
+          
+          <li><a href="familia.html" class="nav-link">👨‍👩‍👧‍👦 Familia</a></li>
+          <li><a href="amigos.html" class="nav-link">🤝 Amigos</a></li>
+          
+          <li class="nav-item-dropdown click-dropdown">
+            <a href="#" class="nav-link dropdown-toggle" aria-label="Desplegar menú Hobbies">
+              <span>🎨 Hobbies</span>
+              <span class="dropdown-arrow">▼</span>
+            </a>
+            <ul class="submenu">
+              <li><a href="musica.html" class="nav-link">MUSICA</a></li>
+              <li><a href="dibujo.html" class="nav-link">DIBUJO</a></li>
+            </ul>
+          </li>
+          
+          <li><a href="contacto.html" class="nav-link">📧 Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="main-container">
+      <main>
+        <section id="home" class="section">
+          <div class="content">
+            <div class="xp-window">
+              <div class="xp-title-bar">
+                <span class="xp-title">Bienvenido a mi Portafolio</span>
+                <div class="xp-buttons">
+                  <span class="xp-btn">_</span>
+                  <span class="xp-btn">□</span>
+                  <span class="xp-btn close">X</span>
+                </div>
+              </div>
+              <div class="xp-content">
+                <p>Web pages by: Ulises/UIXes</p>
+                <p>Haz clic en los iconos para mirar imagenes del creador.</p>
+              </div>
+            </div>
+            <div class="desktop-icons">
+              <a href="home1-1.jpg" class="desktop-icon" data-target="pc" target="_blank">
+                <div class="icon-image pc-icon"></div>
+                <span class="icon-label">Mi PC</span>
+              </a>
+              <a href="home2-1.jpg" class="desktop-icon" data-target="recycle1" target="_blank">
+                <div class="icon-image recycle-icon"></div>
+                <span class="icon-label">Papelera 1</span>
+              </a>
+              <a href="home3-1.jpg" class="desktop-icon" data-target="tumblr1" target="_blank">
+                <div class="icon-image tumblr-icon"></div>
+                <span class="icon-label">Archivo X</span>
+              </a>
+              <a href="home4-1.jpg" class="desktop-icon" data-target="recycle2" target="_blank">
+                <div class="icon-image recycle-icon"></div>
+                <span class="icon-label">Papelera 2</span>
+              </a>
+              <a href="home5-1.jpg" class="desktop-icon" data-target="tumblr2" target="_blank">
+                <div class="icon-image tumblr-icon"></div>
+                <span class="icon-label">Archivo Y</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="vida-academica" class="section">
+          <div class="content">
+            <h2><strong>Mi Vida Academica </strong></h2>
+            <div class="text">
+              <canvas id="mimiCanvas"></canvas>
+              <p>Explorar mas de mis etapas radicales en el ambito <span>academico</span></p>
+              <p>-sera una exposicion de fotografias y algo de contexto-</p>
+            </div>
+          </div>
+        </section>
+        
+        <section id="etapa-secundaria" class="section">
+          <div class="content">
+            <h2>Secundaria</h2> 
+            <div class="slider secundaria"> 
+              <a href="#" class="control_prev">&lt;</a>
+              <ul>
+                <li><img src="secundaria1-1.jpg" alt="Secundaria 1" class="slide-image" data-title="Excursión escolar" data-desc="Salida a la feria científica, curso 2012. Amigos y experimentos."></li>
+                <li><img src="secundaria2-1.jpg" alt="Secundaria 2" class="slide-image" data-title="Clase de arte" data-desc="Proyecto de dibujo en el taller de la escuela."></li>
+                <li><img src="secundaria3-1.jpg" alt="Secundaria 3" class="slide-image" data-title="Graduación" data-desc="Ceremonia de fin de curso con toga y birrete."></li>
+                <li><img src="secundaria4-1.jpg" alt="Secundaria 4" class="slide-image" data-title="Equipo deportivo" data-desc="Partido amistoso en el polideportivo del colegio."></li>
+              </ul>
+              <a href="#" class="control_next">&gt;</a>
+            </div>
+            <div class="slide-info" aria-live="polite">
+              <h3 class="info-title">Secundaria</h3>
+              <p class="info-desc">Pasa el cursor o usa los controles para ver información de cada imagen.</p>
+            </div>
+          </div>
+          <img src="boy-1.png" alt="Personaje" class="secondary-angled-float-png top-left">
+          <img src="boy-1.png" alt="Personaje" class="secondary-angled-float-png bottom-right">
+        </section>
+
+        <section id="etapa-bachiller" class="section">
+          <div class="content">
+            <h2>Bachiller</h2> 
+            <div class="slider bachiller"> 
+              <a href="#" class="control_prev">&lt;</a>
+              <ul>
+                <li><img src="bachiller1-1.jpg" alt="Bachiller 1" class="slide-image" data-title="Proyecto de Química" data-desc="Experimento final del curso sobre reacciones exothermicas."></li>
+                <li><img src="bachiller2-1.jpg" alt="Bachiller 2" class="slide-image" data-title="Viaje de estudios" data-desc="Excursión cultural a la ciudad histórica, curso 2016."></li>
+                <li><img src="bachiller3-1.jpg" alt="Bachiller 3" class="slide-image" data-title="Equipo de debate" data-desc="Competencia intercolegial, clasificación regional."></li>
+                <li><img src="bachiller4-1.jpg" alt="Bachiller 4" class="slide-image" data-title="Taller de música" data-desc="Concierto final del taller de guitarra y coro."></li>
+              </ul>
+              <a href="#" class="control_next">&gt;</a>
+            </div>
+            <div class="slide-info" aria-live="polite">
+              <h3 class="info-title">Bachiller</h3>
+              <p class="info-desc">Pasa el cursor o usa los controles para ver información de cada imagen.</p>
+            </div>
+          </div>
+          <img src="dogo-1.png" alt="Apolo" class="secondary-angled-float-png top-left">
+          <img src="dogo-1.png" alt="Apolo" class="secondary-angled-float-png bottom-right">
+        </section>
+
+        <section id="universidad" class="section">
+          <div class="content">
+            <h2>Universidad</h2> 
+            <div class="slider universidad"> 
+              <a href="#" class="control_prev">&lt;</a>
+              <ul>
+                <li><img src="universidad1-1.jpg" alt="Universidad 1" class="slide-image" data-title="Bienvenida Universitaria" data-desc="Primer día en la universidad, presentación de facultad y compañeros."></li>
+                <li><img src="universidad2-1.jpg" alt="Universidad 2" class="slide-image" data-title="Proyecto Final" data-desc="Trabajo de investigación presentado en el laboratorio central."></li>
+                <li><img src="universidad3-1.jpg" alt="Universidad 3" class="slide-image" data-title="Excursión académica" data-desc="Visita a instalaciones de investigación y charla con investigadores."></li>
+                <li><img src="universidad4-1.jpg" alt="Universidad 4" class="slide-image" data-title="Entrega de Tesis" data-desc="Momento de la defensa y entrega de la tesis de grado."></li>
+                <li><img src="universidad5-1.jpg" alt="Universidad 5" class="slide-image" data-title="Graduación" data-desc="Ceremonia de graduación junto a amigos y familiares."></li>
+              </ul>
+              <a href="#" class="control_next">&gt;</a>
+            </div>
+            <div class="slide-info" aria-live="polite">
+              <h3 class="info-title">Universidad</h3>
+              <p class="info-desc">Pasa el cursor o usa los controles para ver información de cada imagen.</p>
+            </div>
+            <div class="scroll-to-horario-wrap">
+              <button class="scroll-to-horario" aria-label="Ir al horario">⬇</button>
+            </div>
+          </div>
+          <img src="apolo-1.png" alt="Personaje" class="secondary-angled-float-png top-left">
+          <img src="apolo-1.png" alt="Personaje" class="secondary-angled-float-png bottom-right">
+        </section>
+
+        <section id="horario" class="section">
+          <div class="content">
+            <h2>Horario Semestral</h2>
+            <div class="timetable-wrap">
+              <table class="timetable" aria-label="Horario Semestral">
+                <thead>
+                  <tr>
+                    <th>Hora</th>
+                    <th>Lun</th>
+                    <th>Mar</th>
+                    <th>Mie</th>
+                    <th>Jue</th>
+                    <th>Vie</th>
+                    <th>Sab</th>
+                    <th>Dom</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="time">09:00</td>
+                    <td></td>
+                    <td rowspan="2" class="class prog">ING. EN TIC'S<br>PROGRAMAC. WEB<br><span class="meta">Aula: 36L3 • Paquete: 06A • 09:00-11:00</span></td>
+                    <td></td>
+                    <td rowspan="2" class="class prog">ING. EN TIC'S<br>PROGRAMAC. WEB<br><span class="meta">Aula: 36L3 • Paquete: 06A • 09:00-11:00</span></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td class="time">10:00</td>
+                    <td></td>
+                    <td></td>
+                    <td class="class prog">ING. EN TIC'S<br>PROGRAMAC. WEB<br><span class="meta">Aula: 36L3 • Paquete: 06A • 10:00-11:00</span></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+
+                  <tr>
+                    <td class="time">11:00</td>
+                    <td rowspan="2" class="class arch">ING. EN TIC'S<br>ARQ. DE COMPUTAD<br><span class="meta">Aula: 15A • Paquete: 05B • 11:00-13:00</span></td>
+                    <td rowspan="2" class="class sist">ING. EN TIC'S<br>SIST. OPERAT. II<br><span class="meta">Aula: 07A • Paquete: 05B • 11:00-13:00</span></td>
+                    <td rowspan="2" class="class arch">ING. EN TIC'S<br>ARQ. DE COMPUTAD<br><span class="meta">Aula: 15A • Paquete: 05B • 11:00-13:00</span></td>
+                    <td rowspan="2" class="class sist">ING. EN TIC'S<br>SIST. OPERAT. II<br><span class="meta">Aula: 07A • Paquete: 05B • 11:00-13:00</span></td>
+                    <td rowspan="2" class="class sist">ING. EN TIC'S<br>SIST. OPERAT. II<br><span class="meta">Aula: 07A • Paquete: 05B • 11:00-13:00</span></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+
+                  <tr>
+                    <td class="time">12:00</td>
+                    
+                  </tr>
+
+                  <tr>
+                    <td class="time">13:00</td>
+                    <td rowspan="2" class="class bd">ING. EN TIC'S<br>B.D. DISTRIBUID<br><span class="meta">Aula: 36L3 • Paquete: 06C • 13:00-15:00</span></td>
+                    <td rowspan="2" class="class ing">INGLES<br>INGNT3<br><span class="meta">Aula: 4106 • Paquete: 1 • 13:00-15:00</span></td>
+                    <td rowspan="2" class="class bd">ING. EN TIC'S<br>B.D. DISTRIBUID<br><span class="meta">Aula: 36L3 • Paquete: 06C • 13:00-15:00</span></td>
+                    <td rowspan="2" class="class ing">INGLES<br>INGNT3<br><span class="meta">Aula: 4106 • Paquete: 1 • 13:00-15:00</span></td>
+                    <td rowspan="2" class="class bd">ING. EN TIC'S<br>B.D. DISTRIBUID<br><span class="meta">Aula: 36L3 • Paquete: 06C • 13:00-15:00</span></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+
+                  <tr>
+                    <td class="time">14:00</td>
+                  </tr>
+
+                  <tr>
+                    <td class="time">15:00</td>
+                    <td></td>
+                    <td rowspan="2" class="class soft">ING. EN TIC'S<br>ING. DE SOFTWARE<br><span class="meta">Aula: 07D • Paquete: 06A • 15:00-17:00</span></td>
+                    <td></td>
+                    <td rowspan="2" class="class soft">ING. EN TIC'S<br>ING. DE SOFTWARE<br><span class="meta">Aula: 07D • Paquete: 06A • 15:00-17:00</span></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+
+                  <tr>
+                    <td class="time">16:00</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="scroll-to-top-wrap">
+              <button class="scroll-to-top" aria-label="Ir a Universidad">⬆</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>
+      <p class="footer-copy">© 2025 UIXes. Todos los derechos reservados. <span class="emoji">🙌</span></p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/mecomim/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+            <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/t1ms_lake_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+            <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="lightbox-overlay" data-close></div>
+    <div class="lightbox-content" role="dialog" aria-modal="true">
+      <button class="lightbox-close" aria-label="Cerrar imagen" data-close>&times;</button>
+      <img src="" alt="" class="lightbox-img">
+      <div class="lightbox-caption"></div>
+      <button class="lightbox-prev" aria-label="Anterior">&#10094;</button>
+      <button class="lightbox-next" aria-label="Siguiente">&#10095;</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script> 
+  <script type="module" src="mimi.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="slider.js"></script>
+  <script>
+    (function(){
+      const btn = document.querySelector('.scroll-to-horario');
+      if(!btn) return;
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.getElementById('horario');
+        if(!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(()=>{
+          const h = target.querySelector('.content');
+          if(h) h.setAttribute('tabindex','-1'); h && h.focus();
+        }, 600);
+      });
+      const upBtn = document.querySelector('.scroll-to-top');
+      if(upBtn){
+        upBtn.addEventListener('click', function(e){
+          e.preventDefault();
+          const dest = document.getElementById('universidad') || document.getElementById('home');
+          if(!dest) return;
+          dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(()=>{
+            const h2 = dest.querySelector('.content');
+            if(h2) { h2.setAttribute('tabindex','-1'); h2.focus(); }
+          }, 600);
+        });
+      }
+      try{
+        const uni = document.getElementById('universidad');
+        if(uni){
+          const io = new IntersectionObserver((entries)=>{
+            entries.forEach(entry=>{
+              if(entry.isIntersecting && entry.intersectionRatio > 0.4){
+                document.body.classList.add('viewing-universidad');
+              } else {
+                document.body.classList.remove('viewing-universidad');
+              }
+            });
+          }, { threshold: [0, 0.4, 0.75] });
+          io.observe(uni);
+        }
+      }catch(e){ }
+    })();
+  </script>
+  <div class="universidad-gradient-strip" aria-hidden="true"></div>
+</body>
+</html>
